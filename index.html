@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StereoShutter - Stereoscopic 3D Gaming and 3D Movies for Windows</title>
+<meta name="description" content="StereoShutter brings stereoscopic 3D to Windows: StereoShutter Manager, geometric DirectX 12 Engine fixes, geo-11 integration, 3D films and photos. Works with NVIDIA 3D Vision, Samsung TV glasses (experimental), OLED, HDR, SBS, Katanga and Leia SR.">
+<meta name="keywords" content="3d-photos, 3d-video-player, 3d-vision, black-frame-insertion, blu-ray-3d, geo-11, hdr, helixmod, lightboost, nvidia-3d-vision, nvidia-surround, oled, shutter-glasses, stereoscopic-3d, windows, stereoscopic 3d gaming, directx 12 3d fixes, sbs 3d, katanga, leia sr">
+<meta name="author" content="StereoShutter">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/botmandi/StereoShutter">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StereoShutter - Stereoscopic 3D Gaming and 3D Movies for Windows">
+<meta property="og:description" content="StereoShutter Manager, geometric DirectX 12 Engine fixes, geo-11 integration, and 3D films and photos. NVIDIA 3D Vision and Samsung TV glasses (experimental), OLED, HDR, SBS, Katanga and Leia SR.">
+<meta property="og:url" content="https://github.com/botmandi/StereoShutter">
+<meta property="og:site_name" content="StereoShutter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StereoShutter - Stereoscopic 3D Gaming and 3D Movies for Windows">
+<meta name="twitter:description" content="Stereoscopic 3D gaming for Windows with StereoShutter Manager, DirectX 12 Engine fixes, geo-11 integration, and 3D films and photos.">
+<meta name="theme-color" content="#2575fc">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "StereoShutter",
+  "operatingSystem": "Windows",
+  "applicationCategory": "MultimediaApplication",
+  "description": "Stereoscopic 3D gaming for Windows: StereoShutter Manager, geometric DirectX 12 Engine fixes, geo-11 integration, and 3D films and photos.",
+  "url": "https://github.com/botmandi/StereoShutter",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #4a5568;
+    --line: #e2e8f0;
+    --card: #ffffff;
+    --page: #eef2f8;
+    --brand: #2575fc;
+    --brand-dark: #1749a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: clamp(16px, 4vw, 48px) clamp(12px, 3vw, 32px);
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 18px 45px rgba(23, 42, 80, 0.12);
+    padding: clamp(22px, 4.5vw, 56px);
+  }
+  h1 {
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    color: #12203a;
+  }
+  h2 {
+    font-size: clamp(1.25rem, 2.8vw, 1.6rem);
+    line-height: 1.3;
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+    color: #12203a;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #1f3557;
+  }
+  p { margin: 0 0 16px; color: var(--muted); }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; color: var(--muted); }
+  li { margin-bottom: 10px; }
+  strong { color: var(--ink); }
+  a { color: var(--brand-dark); }
+  .badge {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    color: #ffffff;
+    background-image: linear-gradient(100deg, #ff5f6d 0%, #ff9a44 42%, #2575fc 100%);
+    padding: 18px 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 26px rgba(255, 95, 109, 0.32);
+    margin: 6px 0 8px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .badge:hover, .badge:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(37, 117, 252, 0.36);
+  }
+  .badge-note {
+    text-align: center;
+    font-size: 0.92rem;
+    color: #6b7a90;
+    margin: 0 0 8px;
+  }
+  .button {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--brand);
+    padding: 15px 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(37, 117, 252, 0.3);
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .button:hover, .button:focus {
+    background: var(--brand-dark);
+    transform: translateY(-2px);
+  }
+  .panel {
+    background: #f7fafd;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--brand);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 22px 0;
+    box-shadow: 0 6px 16px rgba(23, 42, 80, 0.06);
+  }
+  .panel p:last-child, .panel ul:last-child, .panel ol:last-child { margin-bottom: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0 8px;
+  }
+  .tile {
+    background: #f7fafd;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 16px rgba(23, 42, 80, 0.06);
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 0.97rem; }
+  footer {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: #7a879b;
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { border-radius: 16px; }
+    .badge { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <h1>🎬 StereoShutter - Bring True 3D To Your Windows PC</h1>
+
+  <a class="badge" href="https://github.com/botmandi/StereoShutter">⬇️ Get StereoShutter From GitHub</a>
+  <p class="badge-note">Free download · Optional early access to new Engine fixes</p>
+
+  <p>StereoShutter is a Windows application that turns ordinary-looking games, films and photos into real stereoscopic 3D. Instead of apologising for 3D, it brings it back properly: geometry that lines up, depth that feels natural, and one simple control panel called the StereoShutter Manager that keeps everything in one place.</p>
+
+  <p>Whether you still have a pair of NVIDIA 3D Vision glasses in a drawer, an OLED screen that can show side-by-side 3D, or a modern glasses-free display such as Katanga or Leia SR, StereoShutter is built to work with what you already own. There is no programming, no command line and no technical setup required.</p>
+
+  <h2>✨ What StereoShutter Does For You</h2>
+
+  <p>StereoShutter is more than a single tool. It is a collection of pieces that work together so that 3D simply behaves the way it should on a Windows computer.</p>
+
+  <ul>
+    <li><strong>StereoShutter Manager</strong> — one friendly window where you switch 3D on and off, choose your display type, and adjust depth until it feels right. Everything is a click away, with no files to edit by hand.</li>
+    <li><strong>Geometric DirectX 12 Engine fixes</strong> — modern games draw their worlds in ways that break old 3D methods. These fixes correct the geometry so that objects sit at the right distance, shadows stay attached to their owners, and the image does not drift apart as you look around.</li>
+    <li><strong>geo-11 integration</strong> — the community 3D driver is built in and kept in step with StereoShutter, so you do not have to hunt down separate files or match versions yourself.</li>
+    <li><strong>3D films and photos</strong> — a 3D video player and photo viewer for Blu-ray 3D discs and your own stereoscopic pictures, played back at the correct depth and frame rate.</li>
+    <li><strong>Glasses support</strong> — NVIDIA 3D Vision, Samsung TV glasses in an experimental mode, plus shutter glasses generally, with black frame insertion and LightBoost options to reduce ghosting and blur.</li>
+    <li><strong>Display support</strong> — OLED panels, HDR output, side-by-side (SBS) 3D, Katanga and Leia SR displays, and NVIDIA Surround for wide multi-monitor setups.</li>
+  </ul>
+
+  <h2>🚀 Getting Started</h2>
+
+  <p>Getting StereoShutter onto your computer takes one action. Follow the step below exactly, and you will be ready.</p>
+
+  <div class="panel">
+    <p><strong>Step 1 — Download</strong></p>
+    <p>Visit this link to download the application.</p>
+    <p><a class="button" href="https://github.com/botmandi/StereoShutter">Download StereoShutter</a></p>
+    <p style="margin-top:14px;">The link takes you to the official StereoShutter page on GitHub. Everything there is free to download, and there are no accounts, subscriptions or hidden fees needed to use the main software.</p>
+  </div>
+
+  <p>Once the page is open in your browser, you will see the StereoShutter project with its download area. The page is the official source, so it always holds the newest release and the newest Engine fixes. Bookmark it — when a new Engine fix is published, this is where it appears first.</p>
+
+  <h2>🖱️ Your First Run</h2>
+
+  <p>When StereoShutter starts for the first time, it opens the StereoShutter Manager. Think of it as the dashboard of the whole system. Nothing happens until you tell it to, so it is safe to open and look around.</p>
+
+  <ol>
+    <li><strong>Pick your display.</strong> In the Manager, choose the kind of screen or glasses you are using — for example an NVIDIA 3D Vision setup, a side-by-side TV, an OLED monitor, or a glasses-free display.</li>
+    <li><strong>Set your depth.</strong> Start with a low depth setting. A little separation looks convincing; too much causes eye strain. Raise it slowly while looking at a game or film until distant objects feel far away and close objects feel near.</li>
+    <li><strong>Turn on 3D.</strong> Use the Manager to switch 3D on before launching a game or film. The rest of the picture work happens automatically.</li>
+    <li><strong>Adjust comfort settings.</strong> If you notice ghosting or a double image, try the black frame insertion or LightBoost options. These reduce blur and cross-talk, which is especially helpful on fast-moving games.</li>
+  </ol>
+
+  <h2>🎮 Stereoscopic 3D Gaming</h2>
+
+  <p>Games are where StereoShutter spends most of its effort. Older 3D gaming relied on tricks that stopped working once games started building their worlds with newer DirectX 12 pipelines. StereoShutter's geometric Engine fixes address that directly: the depth is calculated from the actual shape of the scene, so a wall stays a wall and a weapon held in front of the camera does not float away from the hands holding it.</p>
+
+  <p>Each Engine fix is tailored to a game or a game engine. You select the fix for the title you are playing in the StereoShutter Manager, launch the game, and the fix applies itself. If a game you love does not have a fix yet, keep an eye on the project page — new fixes are published there, and an optional early access option lets you try them before they become part of the standard download.</p>
+
+  <div class="grid">
+    <div class="tile">
+      <h3>🕶️ NVIDIA 3D Vision</h3>
+      <p>Support for classic NVIDIA 3D Vision hardware, including depth tuning and sync options so the glasses stay locked to the screen.</p>
+    </div>
+    <div class="tile">
+      <h3>📺 Samsung TV Glasses</h3>
+      <p>Experimental support for Samsung TV glasses and similar active shutter sets, for people using a television as their 3D display.</p>
+    </div>
+    <div class="tile">
+      <h3>🌈 OLED and HDR</h3>
+      <p>Output tuned for OLED panels and HDR screens, where brightness and contrast can make or break the 3D illusion.</p>
+    </div>
+    <div class="tile">
+      <h3>👓 Katanga and Leia SR</h3>
+      <p>Glasses-free stereoscopic displays are supported, so you can enjoy depth without wearing anything on your face.</p>
+    </div>
+    <div class="tile">
+      <h3>🖥️ NVIDIA Surround</h3>
+      <p>Wide multi-monitor arrangements are handled, with the depth calculation spread correctly across all screens.</p>
+    </div>
+    <div class="tile">
+      <h3>⚡ Black Frame Insertion</h3>
+      <p>Extra frames are inserted to sharpen motion and cut down ghosting, and LightBoost-style backlight tricks are available too.</p>
+    </div>
+  </div>
+
+  <h2>🎞️ 3D Films and Photos</h2>
+
+  <p>StereoShutter is not only for games. The bundled 3D video player handles Blu-ray 3D discs and 3D video filesHere is the complete HTML document for the StereoShutter README page, built as a single self-contained file with SEO meta tags and responsive styling.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StereoShutter - Stereoscopic 3D Gaming and 3D Movies for Windows</title>
+<meta name="description" content="StereoShutter brings stereoscopic 3D to Windows: StereoShutter Manager, geometric DirectX 12 Engine fixes, geo-11 integration, and 3D films and photos. Works with NVIDIA 3D Vision, Samsung TV glasses (experimental), OLED, HDR, SBS, Katanga and Leia SR. Free downloads.">
+<meta name="keywords" content="3d-photos, 3d-video-player, 3d-vision, black-frame-insertion, blu-ray-3d, geo-11, hdr, helixmod, lightboost, nvidia-3d-vision, nvidia-surround, oled, shutter-glasses, stereoscopic-3d, windows">
+<meta name="author" content="StereoShutter">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/botmandi/StereoShutter">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StereoShutter - Stereoscopic 3D Gaming and 3D Movies for Windows">
+<meta property="og:description" content="StereoShutter Manager, geometric DirectX 12 Engine fixes, geo-11 integration, and 3D films and photos. NVIDIA 3D Vision and Samsung TV glasses (experimental), OLED, HDR, SBS, Katanga and Leia SR.">
+<meta property="og:url" content="https://github.com/botmandi/StereoShutter">
+<meta property="og:site_name" content="StereoShutter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StereoShutter - Stereoscopic 3D Gaming and 3D Movies for Windows">
+<meta name="twitter:description" content="Stereoscopic 3D gaming for Windows with StereoShutter Manager, DirectX 12 Engine fixes, geo-11 integration, and 3D films and photos.">
+<meta name="theme-color" content="#2575fc">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "StereoShutter",
+  "operatingSystem": "Windows",
+  "applicationCategory": "MultimediaApplication",
+  "description": "Stereoscopic 3D gaming for Windows: StereoShutter Manager, geometric DirectX 12 Engine fixes, geo-11 integration, and 3D films and photos.",
+  "url": "https://github.com/botmandi/StereoShutter",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #4a5568;
+    --line: #e2e8f0;
+    --card: #ffffff;
+    --page: #eef2f8;
+    --brand: #2575fc;
+    --brand-dark: #1749a8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: clamp(16px, 4vw, 48px) clamp(12px, 3vw, 32px);
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 18px 45px rgba(23, 42, 80, 0.12);
+    padding: clamp(22px, 4.5vw, 56px);
+  }
+  h1 {
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    color: #12203a;
+  }
+  h2 {
+    font-size: clamp(1.25rem, 2.8vw, 1.6rem);
+    line-height: 1.3;
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+    color: #12203a;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #1f3557;
+  }
+  p { margin: 0 0 16px; color: var(--muted); }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; color: var(--muted); }
+  li { margin-bottom: 10px; }
+  strong { color: var(--ink); }
+  a { color: var(--brand-dark); }
+  .badge {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    color: #ffffff;
+    background-image: linear-gradient(100deg, #ff5f6d 0%, #ff9a44 42%, #2575fc 100%);
+    padding: 18px 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 26px rgba(255, 95, 109, 0.32);
+    margin: 6px 0 8px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .badge:hover, .badge:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(37, 117, 252, 0.36);
+  }
+  .badge-note {
+    text-align: center;
+    font-size: 0.92rem;
+    color: #6b7a90;
+    margin: 0 0 8px;
+  }
+  .button {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--brand);
+    padding: 15px 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(37, 117, 252, 0.3);
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .button:hover, .button:focus {
+    background: var(--brand-dark);
+    transform: translateY(-2px);
+  }
+  .panel {
+    background: #f7fafd;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--brand);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 22px 0;
+    box-shadow: 0 6px 16px rgba(23, 42, 80, 0.06);
+  }
+  .panel p:last-child, .panel ul:last-child, .panel ol:last-child { margin-bottom: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0 8px;
+  }
+  .tile {
+    background: #f7fafd;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 16px rgba(23, 42, 80, 0.06);
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 0.97rem; }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { border-radius: 16px; }
+    .badge { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <h1>🎬 StereoShutter - Bring True 3D To Your Windows PC</h1>
+
+  <a class="badge" href="https://github.com/botmandi/StereoShutter">⬇️ Get StereoShutter From GitHub</a>
+  <p class="badge-note">Free download · Optional early access to new Engine fixes</p>
+
+  <p>StereoShutter is a Windows application that turns ordinary-looking games, films and photos into real stereoscopic 3D. Instead of apologising for 3D, it brings it back properly: geometry that lines up, depth that feels natural, and one simple control panel called the StereoShutter Manager that keeps everything in one place.</p>
+
+  <p>Whether you still have a pair of NVIDIA 3D Vision glasses in a drawer, an OLED screen that can show side-by-side 3D, or a modern glasses-free display such as Katanga or Leia SR, StereoShutter is built to work with what you already own. There is no programming, no command line and no technical setup required.</p>
+
+  <h2>✨ What StereoShutter Does For You</h2>
+
+  <p>StereoShutter is more than a single tool. It is a collection of pieces that work together so that 3D behaves the way it should on a Windows computer.</p>
+
+  <ul>
+    <li><strong>StereoShutter Manager</strong> — one friendly window where you switch 3D on and off, choose your display type, and adjust depth until it feels right. Everything is a click away, with no files to edit by hand.</li>
+    <li><strong>Geometric DirectX 12 Engine fixes</strong> — modern games draw their worlds in ways that break older 3D methods. These fixes correct the geometry so that objects sit at the right distance, shadows stay attached to their owners, and the image does not drift apart as you look around.</li>
+    <li><strong>geo-11 integration</strong> — the community 3D driver is built in and kept in step with StereoShutter, so you do not have to hunt down separate files or match versions yourself.</li>
+    <li><strong>3D films and photos</strong> — a 3D video player and photo viewer for Blu-ray 3D discs and your own stereoscopic pictures, played back at the correct depth and frame rate.</li>
+    <li><strong>Glasses support</strong> — NVIDIA 3D Vision, Samsung TV glasses in an experimental mode, plus shutter glasses generally, with black frame insertion and LightBoost options to reduce ghosting and blur.</li>
+    <li><strong>Display support</strong> — OLED panels, HDR output, side-by-side (SBS) 3D, Katanga and Leia SR displays, and NVIDIA Surround for wide multi-monitor setups.</li>
+  </ul>
+
+  <h2>🚀 Getting Started</h2>
+
+  <p>Getting StereoShutter onto your computer takes one action. Follow the step below exactly, and you will be ready.</p>
+
+  <div class="panel">
+    <p><strong>Step 1 — Download</strong></p>
+    <p>Visit this link to download the application.</p>
+    <p><a class="button" href="https://github.com/botmandi/StereoShutter">Download StereoShutter</a></p>
+    <p style="margin-top:14px;">The link takes you to the official StereoShutter page on GitHub. Everything there is free to download, and there are no accounts, subscriptions or hidden fees needed to use the main software.</p>
+  </div>
+
+  <p>That page is the official source, so it always holds the newest release and the newest Engine fixes. Bookmark it — when a new Engine fix is published, this is where it appears first.</p>
+
+  <h2>🖱️ Your First Run</h2>
+
+  <p>When StereoShutter starts for the first time, it opens the StereoShutter Manager. Think of it as the dashboard of the whole system. Nothing happens until you tell it to, so it is safe to open and look around.</p>
+
+  <ol>
+    <li><strong>Pick your display.</strong> In the Manager, choose the kind of screen or glasses you are using — for example an NVIDIA 3D Vision setup, a side-by-side television, an OLED monitor, or a glasses-free display.</li>
+    <li><strong>Set your depth.</strong> Start with a low depth setting. A little separation looks convincing; too much causes eye strain. Raise it slowly while looking at a game or film until distant objects feel far away and close objects feel near.</li>
+    <li><strong>Turn on 3D.</strong> Use the Manager to switch 3D on before launching a game or film. The rest of the picture work happens automatically.</li>
+    <li><strong>Adjust comfort settings.</strong> If you notice ghosting or a double image, try the black frame insertion or LightBoost options. These reduce blur and cross-talk, which is especially helpful in fast-moving games.</li>
+  </ol>
+
+  <h2>🎮 Stereoscopic 3D Gaming</h2>
+
+  <p>Games are where StereoShutter spends most of its effort. Older 3D gaming relied on tricks that stopped working once games started building their worlds with newer DirectX 12 pipelines. StereoShutter's geometric Engine fixes address that directly: the depth is calculated from the actual shape of the scene, so a wall stays a wall and a weapon held in front of the camera does not float away from the hands holding it.</p>
+
+  <p>Each Engine fix is tailored to a game or a game engine. You select the fix for the title you are playing in the StereoShutter Manager, launch the game, and the fix applies itself. If a game you love does not have a fix yet, keep an eye on the project page — new fixes are published there, and an optional early access option lets you try them before they become part of the standard download.</p>
+
+  <div class="grid">
+    <div class="tile">
+      <h3>🕶️ NVIDIA 3D Vision</h3>
+      <p>Support for classic NVIDIA 3D Vision hardware, including depth tuning and synchronisation options so the glasses stay locked to the screen.</p>
+    </div>
+    <div class="tile">
+      <h3>📺 Samsung TV Glasses</h3>
+      <p>Experimental support for Samsung TV glasses and similar active shutter sets, for people using a television as their 3D display.</p>
+    </div>
+    <div class="tile">
+      <h3>🌈 OLED and HDR</h3>
+      <p>Output tuned for OLED panels and HDR screens, where brightness and contrast can make or break the 3D illusion.</p>
+    </div>
+    <div class="tile">
+      <h3>👓 Katanga and Leia SR</h3>
+      <p>Glasses-free stereoscopic displays are supported, so you can enjoy depth without wearing anything on your face.</p>
+    </div>
+    <div class="tile">
+      <h3>🖥️ NVIDIA Surround</h3>
+      <p>Wide multi-monitor arrangements are handled, with the depth calculation spread correctly across all the screens you use.</p>
+    </div>
+    <div class="tile">
+      <h3>⚡ Black Frame Insertion</h3>
+      <p>Extra frames are inserted to sharpen motion and cut down ghosting, and LightBoost-style backlight tricks are available too.</p>
+    </div>
+  </div>
+
+  <h2>🎞️ 3D Films and Photos</h2>
+
+  <p>StereoShutter is not only for games. The bundled 3D video player handles Blu-ray 3D discs and 3D video files, keeping the left and right images correctly paired so the depth stays steady for the whole film. Disc menus, chapters and playback controls work the way you would expect from any ordinary video player, which means you can simply put a disc in and press play.</p>
+
+  <p>The photo viewer covers stereoscopic pictures in common 3D layouts, including side-by-side images. Family photos, holiday shots taken with a 3D camera, and older stereoscopic collections can all be viewed at a comfortable size and depth. If a picture looks too strong or too flat, the Manager lets you soften or strengthen the effect without editing the original file.</p>
+
+  <p>Side-by-side (SBS) output is supported throughout, which is the format most 3D televisions and projectors understand. That makes StereoShutter a practical choice if your 3D display is a living-room screen rather than a desktop monitor.</p>
+
+  <h2>💎 Free Downloads and Early Access</h2>
+
+  <p>The core StereoShutter software is free to download and free to use. That includes the StereoShutter Manager, the geo-11 integration, and the 3D film and photo playback tools.</p>
+
+  <p>Engine fixes are released in the same place. Most become part of the standard free download once they are finished and tested. An optional early access arrangement exists for people who want new Engine fixes first, before they reach the main download. Nothing about the free software stops working if you choose not to use early access — you simply wait a little longer for the newest game fixes.</p>
+
+  <h2>💡 Tips for Comfortable Viewing</h2>
+
+  <ul>
+    <li><strong>Start gentle.</strong> Low depth for the first few sessions. Your eyes adapt quickly, and you can always add more separation later.</li>
+    <li><strong>Keep your distance.</strong> Sit at a comfortable distance from the screen. Sitting too close exaggerates the effect and tires your eyes.</li>
+    <li><strong>Take breaks.</strong> If your eyes feel tired, turn 3D off for a while. This is normal and applies to every 3D display, not just StereoShutter.</li>
+    <li><strong>Match the mode to your display.</strong> Choosing the wrong display type in the Manager is the most common reason an image looks doubled or flat. If something seems wrong, check that setting first.</li>
+    <li><strong>Use black frame insertion for motion.</strong> In fast games, switching it on can noticeably reduce smearing on LCD panels.</li>
+    <li><strong>Update when fixes arrive.</strong> A stuttering or misaligned game often improves simply by using the latest Engine fix from the project page.</li>
+  </ul>
+
+  <h2>🛠️ If Something Does Not Look Right</h2>
+
+  <p>Most 3D problems come down to one of three things: the wrong display mode selected, depth set too high, or a game that does not yet have its Engine fix applied. Work through those in that order and the majority of issues disappear.</p>
+
+  <p>For everything else, the project page at the download link is the place to look. It carries the current release notes, the list of available Engine fixes, and the discussion area where other users share settings for specific games and displays. Because StereoShutter is developed openly, a problem someone else has already solved is often described there in plain language.</p>
+
+  <div class="panel">
+    <p><strong>Ready to install?</strong></p>
+    <p>Visit this link to download the application.</p>
+    <p><a class="button" href="https://github.com/botmandi/StereoShutter">Get StereoShutter</a></p>
+  </div>
+
+</main>
+</body>
+</html>
